@@ -1,0 +1,20 @@
+# Secrets & Private Configs (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+docs/private/
+
+# Real MT5 presets containing Bot Token / Chat ID
+presets/*_VIP_*.set
+presets/*_Personal_*.set
+presets/*.local.set
+presets/*.secret.set
+
+# Logs, caches & temp files
+*.log
+*.tmp
+*.bak
+*.swp
+Thumbs.db
+desktop.ini
