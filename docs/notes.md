@@ -26,4 +26,18 @@ $text = [System.IO.File]::ReadAllText($mq5, [System.Text.Encoding]::UTF8)
 ## Безопасность и VPS
 - **MetaQuotes VPS (встроенный)** не подходит для этого проекта, так как в нём заблокирован `WebRequest`. Используйте обычный Windows VPS с RDP.
 - После изменения `.mq5` на другом ПК не забудьте перекомпилировать `.ex5` и скопировать обновлённый файл в `MQL5\Experts\` вашего терминала.
-- Токены ботов и Chat ID храните только в локальных `.set`-файлах (например, `presets/HB1_VIP_Channel.set`, исключённых через `.gitignore`) или вводите вручную в MT5.
+- Токены ботов и Chat ID храните только в локальных `.set`-файлах (например, `presets/HB1_VIP_Channel.set`, `mt5-terminal/MQL5/Presets/HB1_Personal_*.set`, исключённых через `.gitignore`) или вводите вручную в MT5.
+
+## Быстрый перенос и запуск на втором ПК (Portable MT5)
+1. Сделайте `git pull` в папку проекта (`D:\Projects\MT5_HB1_Signals`).
+2. Если MT5 перенесён в `mt5-terminal\` внутри проекта (папка добавлена в `.gitignore`), всегда запускайте терминал с флагом `/portable`:
+   ```bat
+   terminal64.exe /portable
+   ```
+   Тогда `Bases`, `Config`, `Logs` и `MQL5` не уходят на диск `C:` (`AppData`).
+3. Скопируйте из репозитория актуальные файлы в `MQL5\` терминала:
+   - `indicators\HB1_Course.ex5` → `MQL5\Indicators\`
+   - `experts\HB1_CubeAutoTrader_H1.mq5` и `.ex5` → `MQL5\Experts\`
+   - `presets\HB1_CubeAutoTrader_Template.set` → `MQL5\Presets\`
+4. В MT5 включите `Ctrl + O` → **Советники** → **Разрешить WebRequest** → `https://api.telegram.org`, затем **OK**.
+5. Откройте 5 графиков `H1` (`BTCUSD`, `XAUUSD`, `EURUSD`, `USDCHF`, `USDJPY`), навесьте `HB1_Course` и `HB1_CubeAutoTrader_H1`, включите **Алготрейдинг** и загрузите локальный `.set` с `InpBotToken` и `InpChatID` (токен и Chat ID берите из менеджера паролей, в Git не коммитьте).

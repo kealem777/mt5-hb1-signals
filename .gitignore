@@ -18,3 +18,7 @@ presets/*.secret.set
 *.swp
 Thumbs.db
 desktop.ini
+
+# Local MetaTrader 5 portable terminal (NEVER commit)
+mt5-terminal/
+
