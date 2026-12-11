@@ -37,7 +37,7 @@ $text = [System.IO.File]::ReadAllText($mq5, [System.Text.Encoding]::UTF8)
    Тогда `Bases`, `Config`, `Logs` и `MQL5` не уходят на диск `C:` (`AppData`).
 3. Скопируйте из репозитория актуальные файлы в `MQL5\` терминала:
    - `indicators\HB1_Course.ex5` → `MQL5\Indicators\`
-   - `experts\HB1_CubeAutoTrader_H1.mq5` и `.ex5` → `MQL5\Experts\`
-   - `presets\HB1_CubeAutoTrader_Template.set` → `MQL5\Presets\`
+   - `experts\VitaNex_AItradeBot.mq5` и `.ex5` → `MQL5\Experts\`
+   - `presets\VitaNex_AItradeBot_Template.set` → `MQL5\Presets\`
 4. В MT5 включите `Ctrl + O` → **Советники** → **Разрешить WebRequest** → `https://api.telegram.org`, затем **OK**.
-5. Откройте 5 графиков `H1` (`BTCUSD`, `XAUUSD`, `EURUSD`, `USDCHF`, `USDJPY`), навесьте `HB1_Course` и `HB1_CubeAutoTrader_H1`, включите **Алготрейдинг** и загрузите локальный `.set` с `InpBotToken` и `InpChatID` (токен и Chat ID берите из менеджера паролей, в Git не коммитьте).
+5. Откройте 8 графиков `H1` (`BTCUSD`, `XAUUSD`, `EURUSD`, `USDCHF`, `USDJPY`, `USDCAD`, `GBPUSD`, `AUDUSD`), навесьте `HB1_Course` и `VitaNex_AItradeBot`, включите **Алготрейдинг** и загрузите локальный `.set` с `InpBotToken` и `InpChatID` (токен и Chat ID берите из менеджера паролей, в Git не коммитьте).
