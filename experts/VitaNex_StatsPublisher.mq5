@@ -98,6 +98,9 @@ void AddMonthBucket(MonthBucketRec &buckets[], const string key, const double pn
 
 void ExportStatsJson()
 {
+   if(!TerminalInfoInteger(TERMINAL_CONNECTED) || AccountInfoDouble(ACCOUNT_BALANCE) <= 0.0)
+      return;
+
    datetime srvNow = TimeCurrent();
    datetime gmtNow = TimeGMT();
    if(srvNow <= 0) srvNow = gmtNow;
